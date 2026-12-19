@@ -13,6 +13,8 @@ local function assert_equal(expected, actual, message)
   end
 end
 
+assert_equal("2.1.0", require("marp").version, "editor plugin version")
+
 local function assert_contains(values, expected, message)
   for _, value in ipairs(values) do
     if value == expected then
@@ -99,7 +101,7 @@ assert_equal(2, vim.fn.exists(":MarpConfig"), "registers MarpConfig")
 local commands = vim.api.nvim_get_commands({})
 assert_equal(
   "Export the current Marp deck: [format] [output]",
-  commands.MarpExport.definition,
+  commands.MarpExport.desc or commands.MarpExport.definition,
   "adds command descriptions"
 )
 

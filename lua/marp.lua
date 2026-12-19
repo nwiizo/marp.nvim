@@ -1,6 +1,6 @@
 local cli = require("marp.cli")
 
-local M = {}
+local M = { version = "2.1.0" }
 
 -- Store active Marp processes
 M.active_processes = {}

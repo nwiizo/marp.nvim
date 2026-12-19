@@ -4,6 +4,7 @@ local M = {}
 
 function M.check()
   vim.health.start("marp.nvim")
+  vim.health.info("Plugin version " .. require("marp").version)
 
   if vim.fn.has("nvim-0.10") == 1 then
     vim.health.ok("Neovim " .. tostring(vim.version()))
